@@ -33,7 +33,7 @@ export const metadata: Metadata = {
         url: `${siteUrl}/free-accessibility-scan`,
         images: [{ url: `${siteUrl}/og_banner.jpg`, alt: 'A11Y Pros Logo', width: 1200, height: 630 }],
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: { card: 'summary_large_image', title, description, images: [`${siteUrl}/og_banner.jpg`] },
     alternates: { canonical: `${siteUrl}/free-accessibility-scan` },
 }
 

@@ -2,8 +2,11 @@ import Link from 'next/link';
 import { getSitemapUrls } from '@/lib/sitemap';
 
 export const metadata = {
-  title: 'Sitemap | A11y Pros',
-  description: 'Complete sitemap of all pages and blog posts on A11y Pros',
+  title: 'Sitemap - A11Y Pros',
+  description: 'Complete sitemap of all pages and blog posts on A11Y Pros.',
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_URL || 'https://a11ypros.com'}/sitemap`,
+  },
 };
 
 function formatTitle(path: string): string {

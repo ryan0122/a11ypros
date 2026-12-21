@@ -71,6 +71,7 @@ export async function generateMetadata({
     }
 
     const title = metaTitle(seoData?.rankMathMeta, page.title.rendered)
+    const siteUrl = process.env.NEXT_PUBLIC_URL || 'https://a11ypros.com'
 
     return {
         title,
@@ -80,11 +81,11 @@ export async function generateMetadata({
         openGraph: {
             title,
             description: seoData?.description,
-            url: `${process.env.NEXT_PUBLIC_URL}/${fullSlug}`,
+            url: `${siteUrl}/${fullSlug}`,
             type: 'website',
             images: [
                 {
-                    url: `${process.env.NEXT_PUBLIC_URL}/og_banner.jpg`,
+                    url: `${siteUrl}/og_banner.jpg`,
                     alt: 'A11Y Pros Logo',
                     width: 1200,
                     height: 630,
@@ -95,10 +96,10 @@ export async function generateMetadata({
             card: 'summary_large_image',
             title,
             description: seoData?.description,
-            images: [`${process.env.NEXT_PUBLIC_URL}/og_banner.jpg`],
+            images: [`${siteUrl}/og_banner.jpg`],
         },
         alternates: {
-            canonical: `${process.env.NEXT_PUBLIC_URL}/${fullSlug}`,
+            canonical: `${siteUrl}/${fullSlug}`,
         },
     }
 }

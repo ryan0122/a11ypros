@@ -21,6 +21,7 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: 'Free Consultation - Expert ADA Audit and Remediation Services - A11Y Pros',
         description: 'Book a free 30-minute consultation for expert ADA website audit and remediation services.',
+        images: [`${process.env.NEXT_PUBLIC_URL || 'https://a11ypros.com'}/og_banner.jpg`],
     },
     alternates: {
         canonical: `${process.env.NEXT_PUBLIC_URL || 'https://a11ypros.com'}/free-consultation`,

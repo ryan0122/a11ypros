@@ -22,7 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
    const decodedTitle = he.decode(page.title.rendered);
 
    // Define the canonical URL (Ensure `NEXT_PUBLIC_URL` is set correctly)
-  const canonicalUrl = `${process.env.NEXT_PUBLIC_URL || "https://a11ypros.com"}/`;
+  const siteUrl = process.env.NEXT_PUBLIC_URL || "https://a11ypros.com";
+  const canonicalUrl = `${siteUrl}/`;
 
   return {
     title: `${decodedTitle} - A11Y Pros`,
@@ -30,10 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: `${decodedTitle} - A11Y Pros`,
       description: seoData?.description,
-      url: process.env.NEXT_PUBLIC_URL,
+      url: siteUrl,
       images: [
         {
-          url: `${process.env.NEXT_PUBLIC_URL}/og_banner.jpg`,
+          url: `${siteUrl}/og_banner.jpg`,
           alt: 'A11Y Pros Logo',
           width: 1200,  
           height: 630,
@@ -44,6 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: `${decodedTitle} - A11Y Pros`,
       description: seoData?.description,
+      images: [`${siteUrl}/og_banner.jpg`],
     },
     alternates: {
       canonical: canonicalUrl, 
