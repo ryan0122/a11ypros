@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { pageStructuredData, serviceNode, toJsonLd } from '@/lib/seo/structuredData'
 import {
     ShieldAlert,
     AlertTriangle,
@@ -63,6 +64,30 @@ const roadmapSteps = [
 export default function ADALitigationSupport() {
     return (
         <main id="main-content" tabIndex={-1}>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: toJsonLd(
+                        pageStructuredData({
+                            path: '/services/ada-litigation-support',
+                            title: pageTitle,
+                            description: pageDescription,
+                            crumbs: [
+                                { name: 'Services', path: '/services' },
+                                { name: 'ADA Litigation Support', path: '/services/ada-litigation-support' },
+                            ],
+                            extra: [
+                                serviceNode({
+                                    path: '/services/ada-litigation-support',
+                                    name: 'Technical ADA Litigation Support & Remediation',
+                                    description: pageDescription,
+                                    serviceType: 'Accessibility Auditing and Remediation',
+                                }),
+                            ],
+                        })
+                    ),
+                }}
+            />
             {/* ── Hero ── */}
             <section
                 aria-labelledby="hero-heading"

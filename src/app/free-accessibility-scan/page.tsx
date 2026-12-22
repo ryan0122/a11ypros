@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import FreeScanForm from '@/components/features/FreeScanForm'
 import Breadcrumbs from '@/components/layout/Breadcrumbs'
+import { pageStructuredData, toJsonLd } from '@/lib/seo/structuredData'
 
 const siteUrl = process.env.NEXT_PUBLIC_URL || 'https://a11ypros.com'
 const title = 'Free Website Accessibility Check (WCAG 2.2 AA) - A11Y Pros'
@@ -96,6 +97,19 @@ const MANUAL = [
 export default function FreeAccessibilityScanPage() {
     return (
         <div className="bg-white text-slate-900">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: toJsonLd(
+                        pageStructuredData({
+                            path: '/free-accessibility-scan',
+                            title: 'Free Website Accessibility Check',
+                            description,
+                            crumbs: [{ name: 'Free Accessibility Scan', path: '/free-accessibility-scan' }],
+                        })
+                    ),
+                }}
+            />
             <div className="border-b border-slate-200 bg-slate-50 py-3">
                 <div className="mx-auto max-w-6xl px-6">
                     <Breadcrumbs />

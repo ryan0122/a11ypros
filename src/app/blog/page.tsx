@@ -1,8 +1,10 @@
+import { notFound } from "next/navigation";
 import { getPostsForListing, Post } from "@/lib/api/posts/dataApi";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Pagination from "@/components/ui/Pagination";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import { pageStructuredData, toJsonLd } from "@/lib/seo/structuredData";
 
 const siteUrl = process.env.NEXT_PUBLIC_URL || "https://a11ypros.com";
 
@@ -63,12 +65,17 @@ export default async function Blog({ searchParams }: BlogProps) {
   
   // Await searchParams and get current page, default to 1
   const resolvedSearchParams = await searchParams;
-  const currentPage = parseInt(resolvedSearchParams.page || '1', 10);
+  const rawPage = resolvedSearchParams.page;
+  const currentPage = rawPage ? parseInt(rawPage, 10) : 1;
   const postsPerPage = 9;
   
   // Calculate pagination
   const totalPosts = posts.length;
   const totalPages = Math.ceil(totalPosts / postsPerPage);
+
+  if (Number.isNaN(currentPage) || currentPage < 1 || currentPage > Math.max(1, totalPages)) {
+    notFound();
+  }
   
   // Slice posts for current page
   const startIndex = (currentPage - 1) * postsPerPage;
@@ -77,6 +84,19 @@ export default async function Blog({ searchParams }: BlogProps) {
 
   return (
 	<>
+	<script
+		type="application/ld+json"
+		dangerouslySetInnerHTML={{
+			__html: toJsonLd(
+				pageStructuredData({
+					path: currentPage > 1 ? `/blog?page=${currentPage}` : "/blog",
+					title: "Web Accessibility & ADA Compliance Articles",
+					description: "Explore expert articles on web accessibility, ADA compliance, and WCAG guidelines. Learn how to make your website accessible.",
+					crumbs: [{ name: "Blog", path: "/blog" }],
+				})
+			),
+		}}
+	/>
 	<div className='max-w-6xl mx-auto'>
 	<Breadcrumbs/>
   	</div>  

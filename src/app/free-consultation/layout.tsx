@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageStructuredData, toJsonLd } from '@/lib/seo/structuredData'
 
 export const metadata: Metadata = {
     title: 'Free Consultation - Expert ADA Audit and Remediation Services - A11Y Pros',
@@ -35,6 +36,19 @@ export default function FreeConsultationLayout({
 }) {
     return (
         <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: toJsonLd(
+                        pageStructuredData({
+                            path: '/free-consultation',
+                            title: 'Free Consultation',
+                            description: metadata.description || '',
+                            crumbs: [{ name: 'Free Consultation', path: '/free-consultation' }],
+                        })
+                    ),
+                }}
+            />
             {children}
         </>
     )

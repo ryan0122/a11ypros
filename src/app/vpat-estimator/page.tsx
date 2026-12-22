@@ -3,6 +3,7 @@ import VpatEstimatorWidget from '@/components/features/VpatEstimatorWidget'
 import Breadcrumbs from '@/components/layout/Breadcrumbs'
 import Link from 'next/link'
 import { ShieldCheck, CheckCircle2 } from 'lucide-react'
+import { pageStructuredData, toJsonLd } from '@/lib/seo/structuredData'
 
 export const metadata: Metadata = {
   title: 'Interactive Audit & VPAT® Scope Estimator - A11Y Pros',
@@ -15,6 +16,20 @@ export const metadata: Metadata = {
 export default function VpatEstimatorPage() {
   return (
     <div className="bg-slate-50 min-h-screen font-[family-name:var(--font-inter)] text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: toJsonLd(
+            pageStructuredData({
+              path: '/vpat-estimator',
+              title: 'Audit & VPAT Scope Estimator',
+              description:
+                'Calculate your WCAG 2.1/2.2 AA audit scope, Section 508 compliance requirements, and estimated VPAT / ACR timeline.',
+              crumbs: [{ name: 'VPAT Estimator', path: '/vpat-estimator' }],
+            })
+          ),
+        }}
+      />
       {/* Breadcrumbs Header */}
       <div className="bg-white border-b border-slate-200 py-3">
         <div className="max-w-5xl mx-auto px-6">
