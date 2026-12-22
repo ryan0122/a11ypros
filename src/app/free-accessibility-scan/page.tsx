@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import FreeScanForm from '@/components/features/FreeScanForm'
 import Breadcrumbs from '@/components/layout/Breadcrumbs'
+import { pageStructuredData, toJsonLd } from '@/lib/seo/structuredData'
 
 const siteUrl = process.env.NEXT_PUBLIC_URL || 'https://a11ypros.com'
 const title = 'Free Website Accessibility Check (WCAG 2.2 AA) - A11Y Pros'
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
         url: `${siteUrl}/free-accessibility-scan`,
         images: [{ url: `${siteUrl}/og_banner.jpg`, alt: 'A11Y Pros Logo', width: 1200, height: 630 }],
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: { card: 'summary_large_image', title, description, images: [`${siteUrl}/og_banner.jpg`] },
     alternates: { canonical: `${siteUrl}/free-accessibility-scan` },
 }
 
@@ -96,6 +97,19 @@ const MANUAL = [
 export default function FreeAccessibilityScanPage() {
     return (
         <div className="bg-white text-slate-900">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: toJsonLd(
+                        pageStructuredData({
+                            path: '/free-accessibility-scan',
+                            title: 'Free Website Accessibility Check',
+                            description,
+                            crumbs: [{ name: 'Free Accessibility Scan', path: '/free-accessibility-scan' }],
+                        })
+                    ),
+                }}
+            />
             <div className="border-b border-slate-200 bg-slate-50 py-3">
                 <div className="mx-auto max-w-6xl px-6">
                     <Breadcrumbs />

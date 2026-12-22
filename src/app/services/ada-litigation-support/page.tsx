@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { pageStructuredData, serviceNode, toJsonLd } from '@/lib/seo/structuredData'
 import {
     ShieldAlert,
     AlertTriangle,
@@ -12,12 +13,28 @@ import {
     Zap,
 } from 'lucide-react'
 
+const siteUrl = process.env.NEXT_PUBLIC_URL || 'https://a11ypros.com'
+const pageTitle = 'Technical ADA Litigation Support & Remediation - A11Y Pros'
+const pageDescription =
+    'Technical ADA litigation support alongside your legal counsel: manual WCAG 2.2 AA audits, code-level remediation, and VPAT/ACR documentation.'
+
 export const metadata: Metadata = {
-    title: 'Technical ADA Litigation Support & Remediation | A11Y Pros',
-    description:
-        'Technical ADA litigation support alongside your legal counsel: manual WCAG 2.2 AA audits, code-level remediation, and VPAT/ACR documentation.',
-    keywords:
-        'ADA website compliance, ADA Title III lawsuits, WCAG 2.1 AA, WCAG 2.2 AA, website accessibility audit, technical ADA litigation support, VPAT authoring, accessibility remediation, ADA demand letter support, WCAG compliance services, disabled access credit, IRS Form 8826',
+    title: pageTitle,
+    description: pageDescription,
+    alternates: { canonical: `${siteUrl}/services/ada-litigation-support` },
+    openGraph: {
+        title: pageTitle,
+        description: pageDescription,
+        type: 'website',
+        url: `${siteUrl}/services/ada-litigation-support`,
+        images: [{ url: `${siteUrl}/og_banner.jpg`, alt: 'A11Y Pros Logo', width: 1200, height: 630 }],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: pageTitle,
+        description: pageDescription,
+        images: [`${siteUrl}/og_banner.jpg`],
+    },
 }
 
 const roadmapSteps = [
@@ -47,6 +64,30 @@ const roadmapSteps = [
 export default function ADALitigationSupport() {
     return (
         <main id="main-content" tabIndex={-1}>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: toJsonLd(
+                        pageStructuredData({
+                            path: '/services/ada-litigation-support',
+                            title: pageTitle,
+                            description: pageDescription,
+                            crumbs: [
+                                { name: 'Services', path: '/services' },
+                                { name: 'ADA Litigation Support', path: '/services/ada-litigation-support' },
+                            ],
+                            extra: [
+                                serviceNode({
+                                    path: '/services/ada-litigation-support',
+                                    name: 'Technical ADA Litigation Support & Remediation',
+                                    description: pageDescription,
+                                    serviceType: 'Accessibility Auditing and Remediation',
+                                }),
+                            ],
+                        })
+                    ),
+                }}
+            />
             {/* ── Hero ── */}
             <section
                 aria-labelledby="hero-heading"

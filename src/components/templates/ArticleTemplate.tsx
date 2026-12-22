@@ -9,6 +9,13 @@ import FreeScanCta from '@/components/features/FreeScanCta'
 import NewsletterSignup from '@/components/forms/NewsletterSignup'
 import { Calendar, User, Clock, ShieldCheck, ArrowRight, ExternalLink } from 'lucide-react'
 
+export interface RelatedPost {
+  slug: string
+  title: string
+  date: string
+  featured_image_url?: string
+}
+
 export interface ArticleTemplateProps {
   post: {
     title: { rendered: string }
@@ -26,9 +33,10 @@ export interface ArticleTemplateProps {
     }
   }
   postUrl: string
+  relatedPosts?: RelatedPost[]
 }
 
-export default function ArticleTemplate({ post, postUrl }: ArticleTemplateProps) {
+export default function ArticleTemplate({ post, postUrl, relatedPosts = [] }: ArticleTemplateProps) {
   const authorName = post.author_name || 'A11y Pros Editorial Team'
   const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
     year: 'numeric',
@@ -112,7 +120,7 @@ export default function ArticleTemplate({ post, postUrl }: ArticleTemplateProps)
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#084A3B] block">
                     Free Developer Tool
                   </span>
-                  <h4 className="text-xs font-bold text-slate-900 leading-snug">A11Y UI Component Library</h4>
+                  <h2 className="text-xs font-bold text-slate-900 leading-snug">A11Y UI Component Library</h2>
                   <p className="text-[11px] text-slate-600 leading-relaxed">
                     Free, open-source WCAG 2.2 AA compliant React & HTML components tested with screen readers.
                   </p>
@@ -130,7 +138,7 @@ export default function ArticleTemplate({ post, postUrl }: ArticleTemplateProps)
 
                 {/* Consultation CTA Box */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-bold text-slate-900">Need Accessibility Help?</h4>
+                  <h2 className="text-xs font-bold text-slate-900">Need Accessibility Help?</h2>
                   <p className="text-[11px] text-slate-600 leading-relaxed">
                     Speak with our accessibility team for WCAG audits, remediation, or compliance strategy.
                   </p>
@@ -145,7 +153,7 @@ export default function ArticleTemplate({ post, postUrl }: ArticleTemplateProps)
                 <hr className="border-slate-200" />
 
                 {/* Stay Informed Newsletter Card */}
-                <NewsletterSignup variant="sidebar" headingLevel="h4" />
+                <NewsletterSignup variant="sidebar" headingLevel="h2" />
               </div>
             </aside>
 
@@ -186,11 +194,59 @@ export default function ArticleTemplate({ post, postUrl }: ArticleTemplateProps)
                 <FreeScanCta variant="card" headingLevel="h2" />
               </div>
 
+              {/* Related Articles */}
+              {relatedPosts.length > 0 && (
+                <section aria-labelledby="related-articles-heading" className="mt-12 pt-10 border-t border-slate-200">
+                  <h2 id="related-articles-heading" className="text-2xl font-bold text-slate-900 mb-6">
+                    Related Articles
+                  </h2>
+                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    {relatedPosts.map((related) => (
+                      <li
+                        key={related.slug}
+                        className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col"
+                      >
+                        <Link
+                          href={`/blog/${related.slug}`}
+                          className="block no-underline hover:no-underline flex-1 p-4"
+                        >
+                          {related.featured_image_url && (
+                            <div className="mb-3 overflow-hidden rounded-lg">
+                              <Image
+                                src={related.featured_image_url}
+                                alt=""
+                                loading="lazy"
+                                width={400}
+                                height={210}
+                                className="h-32 w-full object-cover"
+                              />
+                            </div>
+                          )}
+                          <h3 className="text-base font-bold text-slate-900 leading-snug mb-2">
+                            {related.title}
+                          </h3>
+                          <time
+                            dateTime={new Date(related.date).toISOString().split('T')[0]}
+                            className="text-xs text-slate-600"
+                          >
+                            {new Date(related.date).toLocaleDateString('en-US', {
+                              year: 'numeric',
+                              month: 'long',
+                              day: 'numeric',
+                            })}
+                          </time>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
               {/* Versatile Bottom Services & Audit Callout */}
               <div className="mt-12 p-8 rounded-2xl bg-slate-900 text-white border border-slate-800 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div className="space-y-2">
                   <span className="text-xs font-bold text-[#14b895] uppercase tracking-wider">Audit & Remediation Services</span>
-                  <h3 className="text-xl font-bold text-white">Achieve Digital Accessibility Compliance</h3>
+                  <h2 className="text-xl font-bold text-white">Achieve Digital Accessibility Compliance</h2>
                   <p className="text-sm text-slate-300 max-w-xl leading-relaxed">
                     Explore our manual WCAG 2.1/2.2 AA auditing, website remediation, PDF compliance, and VPAT® documentation services.
                   </p>

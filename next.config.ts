@@ -12,6 +12,12 @@ const nextConfig: NextConfig = {
       { source: "/services/vpat-vpat-2-0-authoring-services", destination: "/services/vpat-acr-authoring", permanent: true },
       { source: "/services/website-remediation-services", destination: "/services/website-remediation", permanent: true },
       { source: "/services/pdf-remediation-services", destination: "/services/pdf-remediation", permanent: true },
+      { source: "/contact", destination: "/contact-us", permanent: true },
+      {
+        source: "/blog/why-one-time-wcag-audits-arent-enough-continuous-accessibility-monitoring",
+        destination: "/blog/one-time-wcag-audits-arent-enough",
+        permanent: true,
+      },
     ];
   },
   webpack(config) {
