@@ -11,7 +11,7 @@ export default function TargetAudiences() {
       badge: 'Procurement Ready',
       desc: 'Don’t let a missing VPAT or failed vendor security review stall your enterprise software deals. We author official Accessibility Conformance Reports (ACRs) that enterprise buyers and higher-ed institutions demand.',
       highlights: [
-        'VPAT / ACR authored by certified CPACC / WAS auditors',
+        'VPAT / ACR authored with IAAP WAS and DHS Trusted Tester certification',
         'Section 508 & EN 301 549 compliance verification',
         'Turnaround in as fast as 5 business days for urgent deals',
       ],
