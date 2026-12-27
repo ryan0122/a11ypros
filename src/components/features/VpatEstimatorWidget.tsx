@@ -460,7 +460,7 @@ Additional Notes: ${formData.notes || 'None'}`,
             </div>
             <h3 className="text-2xl font-bold text-white mb-2">Estimate Request Received!</h3>
             <p className="text-slate-300 text-base mb-6 leading-relaxed">
-              Thank you, <strong>{formData.firstName}</strong>. Our senior accessibility audit team is reviewing your details for <strong>{formData.company || 'your organization'}</strong>.
+              Thank you, <strong>{formData.firstName}</strong>. We’re reviewing your details for <strong>{formData.company || 'your organization'}</strong>.
             </p>
             <div className="p-4 rounded-xl bg-slate-900 text-left text-sm text-slate-300 border border-slate-700 mb-6 space-y-1">
               <p> Direct email quote within 24 business hours.</p>
