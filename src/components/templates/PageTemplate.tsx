@@ -5,6 +5,7 @@ import Services from '@/components/features/Services';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import PricingCards from '@/components/ui/PricingCards';
 import FreeScanCta from '@/components/features/FreeScanCta';
+import PartnerInquiryForm from '@/components/forms/PartnerInquiryForm';
 
 // Compliance standard pages get a free scan card in the sidebar.
 const COMPLIANCE_SLUGS = new Set([
@@ -36,6 +37,7 @@ export default function PageTemplate({ title, content, featuredImage, slug }: Pa
   const isServices = slug === 'services';
   const isPricing = slug === 'pricing';
   const isFigmaAudits = slug === 'figma-design-audits';
+  const isBidSupport = slug === 'accessibility-subcontractor-for-rfps';
   const isSingleColumn = isContact || isServices || isPricing || isFigmaAudits;
   const showPricingCards = isPricing;
 
@@ -157,6 +159,17 @@ export default function PageTemplate({ title, content, featuredImage, slug }: Pa
                 >
                   {renderContent(content)}
                 </div>
+                {isBidSupport && (
+                  <section aria-labelledby="bid-inquiry" className="mt-10 rounded-2xl border border-slate-200 bg-white shadow-sm p-6 sm:p-8">
+                    <h2 id="bid-inquiry" tabIndex={-1} className="mt-0 mb-4 scroll-mt-8 text-2xl sm:text-3xl font-bold text-slate-900">
+                      Tell me about your bid
+                    </h2>
+                    <p className="mt-0 mb-4 text-slate-700">
+                      A sample audit report is available on request. Mention it in your message and I’ll send it.
+                    </p>
+                    <PartnerInquiryForm />
+                  </section>
+                )}
               </div>
 
               {/* Sidebar */}

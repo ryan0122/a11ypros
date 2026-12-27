@@ -53,6 +53,7 @@ const navStructure: PageWithChildren[] = [
       { id: 16, menu_order: 7, parent: 1, slug: "ada-litigation-support", title: { rendered: "ADA Litigation Support" }, children: [] },
       { id: 19, menu_order: 8, parent: 1, slug: "accessibility-monitoring", title: { rendered: "A11Y Studio Monitoring" }, children: [] },
       { id: 17, menu_order: 9, parent: 1, slug: "accessibility-partnerships-for-agencies-dev-teams", title: { rendered: "Agency Partnerships" }, children: [] },
+      { id: 20, menu_order: 10, parent: 1, slug: "accessibility-subcontractor-for-rfps", title: { rendered: "RFP & Bid Support" }, children: [] },
     ],
   },
   {

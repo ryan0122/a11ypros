@@ -5,7 +5,7 @@ import { getPageData, getPageMetaData } from '@/lib/api/pages/dataApi'
 import he from 'he'
 import FAQAccordion from '@/components/ui/FaqAccordion'
 import PricingCards from '@/components/ui/PricingCards'
-import { pageStructuredData, toJsonLd } from '@/lib/seo/structuredData'
+import { pageStructuredData, serviceNode, toJsonLd } from '@/lib/seo/structuredData'
 import { getSitemapUrls } from '@/lib/sitemap'
 import { metaTitle } from '@/lib/seo/metaTitle'
 
@@ -215,6 +215,18 @@ export default async function Page({ params }: PageProps) {
               ]
             : []
 
+    const bidSupportExtra =
+        page.slug === 'accessibility-subcontractor-for-rfps'
+            ? [
+                  serviceNode({
+                      path: `/${fullSlug}`,
+                      name: 'RFP & Bid Accessibility Support',
+                      description: seoData?.description || '',
+                      serviceType: 'Accessibility subcontracting',
+                  }),
+              ]
+            : []
+
     return (
         <>
             <script
@@ -240,7 +252,7 @@ export default async function Page({ params }: PageProps) {
                                 },
                             ],
                             faqs: validFaqs,
-                            extra: pricingExtra,
+                            extra: [...pricingExtra, ...bidSupportExtra],
                         })
                     ),
                 }}
