@@ -56,13 +56,16 @@ export default function Footer() {
 
   const doNotDisplay = ["/sitemap", "/free-accessibility-test", "/free-consultation", "/contact-us-thank-you", "/book-a-demo", "/book-a-demo/thank-you", "/accessibility-statement", "/privacy-policy"].includes(pathname) || is404 || pathname === "";
 
+  // The partnerships page has its own inquiry form.
+  const hasOwnForm = pathname === '/services/accessibility-partnerships-for-agencies-dev-teams';
+
   const isHomepage = pathname === '/';
   const isContactPage = pathname === '/contact-us';
 
   return (
     <>
       {/* Top CTA / Form Section */}
-      {!doNotDisplay && (
+      {!doNotDisplay && !hasOwnForm && (
         <section id="contactForm" aria-label="Contact A11Y Pros" className="w-full bg-slate-50 text-slate-900 border-t border-slate-200 relative">
           {isContactPage ? (
             <div className="max-w-4xl mx-auto py-12 px-6">
@@ -216,6 +219,11 @@ export default function Footer() {
                 <li>
                   <Link href="/services/accessibility-monitoring" className="hover:text-emerald-300 transition-colors">
                     A11Y Studio Monitoring
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/accessibility-partnerships-for-agencies-dev-teams" className="hover:text-emerald-300 transition-colors">
+                    Agency & Bid Partnerships
                   </Link>
                 </li>
               </ul>
