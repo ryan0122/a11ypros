@@ -128,8 +128,9 @@ export default function PartnerInquiryForm() {
             <Input label="Company" name="organization-name" id="partner-organization" autoComplete="organization" required
                 errorText={errors['organization-name']} aria-invalid={!!errors['organization-name']} onChange={clearIfFilled('organization-name')} disabled={isSubmitting} />
             <Input label="Link to the RFP" name="rfp-link" id="partner-rfp-link" inputMode="url" autoComplete="off" disabled={isSubmitting} />
-            <div className="grid grid-cols-1 gap-x-5 sm:grid-cols-2">
-                <Input label="Proposal due date" name="rfp-due-date" id="partner-due-date" type="date" disabled={isSubmitting} />
+            {/* A text field, not type="date": browser date pickers vary in accessibility, and the date is only read in an email. */}
+            <div className="grid grid-cols-1 items-end gap-x-5 sm:grid-cols-2">
+                <Input label="Proposal due date" name="rfp-due-date" id="partner-due-date" hintText="For example, January 15, 2027" autoComplete="off" disabled={isSubmitting} />
                 <div className="mb-5 flex flex-col">
                     <label htmlFor="partner-role" className="mb-2 block">Role you need</label>
                     <select id="partner-role" name="partner-role" defaultValue="" className={selectClass} disabled={isSubmitting}>
