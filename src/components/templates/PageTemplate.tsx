@@ -37,7 +37,7 @@ export default function PageTemplate({ title, content, featuredImage, slug }: Pa
   const isServices = slug === 'services';
   const isPricing = slug === 'pricing';
   const isFigmaAudits = slug === 'figma-design-audits';
-  const isPartnerships = slug === 'accessibility-partnerships-for-agencies-dev-teams';
+  const isBidSupport = slug === 'accessibility-subcontractor-for-rfps';
   const isSingleColumn = isContact || isServices || isPricing || isFigmaAudits;
   const showPricingCards = isPricing;
 
@@ -159,7 +159,7 @@ export default function PageTemplate({ title, content, featuredImage, slug }: Pa
                 >
                   {renderContent(content)}
                 </div>
-                {isPartnerships && (
+                {isBidSupport && (
                   <section aria-labelledby="bid-inquiry" className="mt-10 rounded-2xl border border-slate-200 bg-white shadow-sm p-6 sm:p-8">
                     <h2 id="bid-inquiry" tabIndex={-1} className="mt-0 mb-4 scroll-mt-8 text-2xl sm:text-3xl font-bold text-slate-900">
                       Tell me about your bid

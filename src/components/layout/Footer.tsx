@@ -56,8 +56,8 @@ export default function Footer() {
 
   const doNotDisplay = ["/sitemap", "/free-accessibility-test", "/free-consultation", "/contact-us-thank-you", "/book-a-demo", "/book-a-demo/thank-you", "/accessibility-statement", "/privacy-policy"].includes(pathname) || is404 || pathname === "";
 
-  // The partnerships page has its own inquiry form.
-  const hasOwnForm = pathname === '/services/accessibility-partnerships-for-agencies-dev-teams';
+  // The RFP and bid support page has its own inquiry form.
+  const hasOwnForm = pathname === '/services/accessibility-subcontractor-for-rfps';
 
   const isHomepage = pathname === '/';
   const isContactPage = pathname === '/contact-us';
@@ -223,7 +223,12 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link href="/services/accessibility-partnerships-for-agencies-dev-teams" className="hover:text-emerald-300 transition-colors">
-                    Agency & Bid Partnerships
+                    Agency Partnerships
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/accessibility-subcontractor-for-rfps" className="hover:text-emerald-300 transition-colors">
+                    RFP & Bid Support
                   </Link>
                 </li>
               </ul>

@@ -1,6 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
-import { FileSearch, Code, FileText, Users, FileCheck2, ShieldAlert, Radar, Handshake, ArrowRight } from 'lucide-react'
+import { FileSearch, Code, FileText, Users, FileCheck2, ShieldAlert, Radar, Handshake, FileSignature, ArrowRight } from 'lucide-react'
 
 export default function ServicesCompact() {
   const services = [
@@ -47,10 +47,16 @@ export default function ServicesCompact() {
       icon: FileCheck2,
     },
     {
-      title: 'Agency & Bid Partnerships',
-      desc: 'Add a named accessibility lead or an independent WCAG auditor to your website proposal.',
+      title: 'Agency Partnerships',
+      desc: 'White-label audits, VPATs and developer support for agencies and product teams.',
       href: '/services/accessibility-partnerships-for-agencies-dev-teams',
       icon: Handshake,
+    },
+    {
+      title: 'RFP & Bid Support',
+      desc: 'Add a named accessibility lead or an independent WCAG auditor to your website proposal.',
+      href: '/services/accessibility-subcontractor-for-rfps',
+      icon: FileSignature,
     },
   ]
 

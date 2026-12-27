@@ -27,7 +27,7 @@ export default function Breadcrumbs() {
       // Convert slug to readable name (capitalize and replace hyphens)
       const name = segment
         .split('-')
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .map(word => word === 'rfps' ? 'RFPs' : word.charAt(0).toUpperCase() + word.slice(1))
         .join(' ');
       
       items.push({

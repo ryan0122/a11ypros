@@ -9,7 +9,7 @@ import Button from '@/components/forms/Button'
 import { recordNetlifySubmission } from '@/utils/recordNetlifySubmission'
 import { getLeadSourceFields } from '@/utils/leadSource'
 
-const ROLES = ['Named accessibility lead', 'Independent auditor', 'White-label or other work', 'Not sure yet']
+const ROLES = ['Named accessibility lead', 'Independent auditor', 'Not sure yet']
 
 type Required = 'contact-first-name' | 'contact-last-name' | 'contact-email' | 'organization-name'
 const REQUIRED_ORDER: Required[] = ['contact-first-name', 'contact-last-name', 'contact-email', 'organization-name']
@@ -28,7 +28,7 @@ function validate(data: FormData): Partial<Record<Required, string>> {
     return errors
 }
 
-/** The bid inquiry form on the partnerships page. It goes to the lead inbox as "partner-inquiry". */
+/** The inquiry form on the RFP and bid support page. It goes to the lead inbox as "partner-inquiry". */
 export default function PartnerInquiryForm() {
     const router = useRouter()
     const formRef = useRef<HTMLFormElement>(null)
