@@ -21,7 +21,7 @@ const content = `
 
 <p><strong>Why Procurement Rejects It:</strong> Enterprise procurement officers and accessibility specialists review dozens of VPATs every week. They quickly spot self-certified reports that lack specific testing methodologies, assist-tech details, or accurate explanations. A flawed VPAT indicates a lack of transparency and immediately raises legal liability red flags.</p>
 
-<p><strong>The Solution:</strong> Have your ACR authored by a certified third-party accessibility consulting firm (CPACC / WAS certified). An independent, third-party VPAT carries legitimate credibility and satisfies procurement review boards.</p>
+<p><strong>The Solution:</strong> Have your ACR authored by a certified third-party accessibility consulting firm (IAAP WAS or DHS Trusted Tester certified). An independent, third-party VPAT carries legitimate credibility and satisfies procurement review boards.</p>
 
 <hr />
 
