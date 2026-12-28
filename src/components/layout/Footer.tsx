@@ -7,7 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import IconLogo from "@/components/icons/IconLogo";
-import { ShieldCheck, CheckCircle2, Clock, Phone, Mail, ArrowRight, MapPin, ExternalLink } from "lucide-react";
+import { ShieldCheck, CheckCircle2, Clock, Phone, Mail, ArrowRight, MapPin, ExternalLink, Linkedin } from "lucide-react";
 
 const ObfuscatedEmail = () => {
   const email = 'info@a11ypros.com';
@@ -171,6 +171,12 @@ export default function Footer() {
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span className="text-slate-400">1905 Sherman St, Ste 200 #2042, Denver, CO 80203</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Linkedin className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                  <a href="https://www.linkedin.com/company/106439542" className="text-white hover:text-emerald-300 transition-colors">
+                    A11Y Pros on LinkedIn
+                  </a>
                 </div>
               </div>
               <div className="mt-6 max-w-sm rounded-xl border border-emerald-500/50 bg-slate-900 p-4">

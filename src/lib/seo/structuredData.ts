@@ -16,6 +16,7 @@ const organization = {
   url: SITE_URL,
   email: 'info@a11ypros.com',
   telephone: '+1-720-722-1775',
+  sameAs: ['https://www.linkedin.com/company/106439542'],
   logo: {
     '@type': 'ImageObject',
     url: `${SITE_URL}/a11ypros_logo_web.png`,
