@@ -33,6 +33,9 @@ export default async function HomeTemplate({
                             <p className="text-slate-600 text-lg leading-relaxed">
                                 Expert manual auditing, VPAT® / ACR authoring, website remediation, and ADA litigation support by certified accessibility engineers.
                             </p>
+                            <p className="mt-3 mb-0 text-lg font-bold text-slate-900">
+                                No interns. No junior devs. Only professionals.
+                            </p>
                         </div>
 
                         <div className="flex justify-center md:w-2/5 w-full">
